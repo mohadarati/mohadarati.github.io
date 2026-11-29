@@ -128,6 +128,29 @@ button{border:0;border-radius:9px;padding:10px 15px;background:#155eef;color:whi
   </div>
 
   <div class="panel">
+    <h2>تعديل فوج طالب</h2>
+    <p>أدخل رقم التسجيل الجامعي للطالب، ثم اختر الفوج الجديد. لن يتغير اسم الطالب أو كلمة مروره.</p>
+    <form id="change-group-form">
+      <label>رقم التسجيل الجامعي
+        <input id="change-group-number" type="text" inputmode="numeric" pattern="[0-9]{8}" minlength="8" maxlength="8" placeholder="38290618" required>
+      </label>
+      <label>الفوج الجديد
+        <select id="change-student-group" required>
+          <option value="">اختر الفوج الجديد</option>
+          <option value="1">الفوج 1</option>
+          <option value="2">الفوج 2</option>
+          <option value="3">الفوج 3</option>
+          <option value="4">الفوج 4</option>
+          <option value="5">الفوج 5</option>
+          <option value="6">الفوج 6</option>
+        </select>
+      </label>
+      <button id="change-group-button" type="submit">حفظ الفوج الجديد</button>
+    </form>
+    <div id="change-group-status" class="status hidden" role="status"></div>
+  </div>
+
+  <div class="panel">
     <h2>تغيير كلمة مرور طالب</h2>
     <p>أدخل رقم تسجيل الطالب وكلمة المرور الجديدة.</p>
     <form id="reset-password-form">
@@ -932,6 +955,60 @@ async function createStudent(e) {
   }
 }
 
+async function changeStudentGroup(e) {
+  e.preventDefault();
+  if (!await teacher()) {
+    status('change-group-status', 'انتهت الجلسة أو لا تملك الصلاحية.');
+    return;
+  }
+
+  const registrationNumber = $('change-group-number').value.trim();
+  const groupNumber = Number($('change-student-group').value);
+
+  if (!/^[0-9]{8}$/.test(registrationNumber)) {
+    status('change-group-status', 'رقم التسجيل يجب أن يتكون من 8 أرقام.');
+    return;
+  }
+  if (!Number.isInteger(groupNumber) || groupNumber < 1 || groupNumber > 6) {
+    status('change-group-status', 'يرجى اختيار الفوج الجديد من 1 إلى 6.');
+    return;
+  }
+
+  const btn = $('change-group-button');
+  btn.disabled = true;
+  status('change-group-status', 'جارٍ تحديث فوج الطالب...');
+
+  try {
+    const { data, error } = await db
+      .from('student_profiles')
+      .update({ group_number: groupNumber })
+      .eq('registration_number', registrationNumber)
+      .select('registration_number, first_name, last_name, group_number')
+      .maybeSingle();
+
+    if (error) {
+      status('change-group-status', 'تعذر تعديل الفوج: ' + error.message);
+      return;
+    }
+    if (!data) {
+      status('change-group-status', 'لم يتم العثور على الطالب، أو أن صلاحيات قاعدة البيانات لا تسمح بتعديل بياناته.');
+      return;
+    }
+
+    const fullName = [data.last_name, data.first_name].filter(Boolean).join(' ');
+    status(
+      'change-group-status',
+      'تم تعديل فوج الطالب ' + (fullName || registrationNumber) +
+      ' بنجاح. الفوج الجديد: ' + data.group_number
+    );
+    $('change-group-form').reset();
+  } catch (err) {
+    status('change-group-status', 'حدث خطأ أثناء تعديل الفوج: ' + (err.message || String(err)));
+  } finally {
+    btn.disabled = false;
+  }
+}
+
 async function resetStudentPassword(e) {
   e.preventDefault();
   if (!await teacher()) { status('reset-password-status', 'انتهت الجلسة أو لا تملك الصلاحية.'); return; }
@@ -1048,6 +1125,7 @@ async function importStudentsExcel() {
 $('import-students').addEventListener('click', importStudentsExcel);
 $('student-form').addEventListener('submit', createStudent);
 $('reset-password-form').addEventListener('submit', resetStudentPassword);
+$('change-group-form').addEventListener('submit', changeStudentGroup);
 $('results-exam').addEventListener('change', e => loadResults(e.target.value));
 $('results-group').addEventListener('change', () => {
   const examId = $('results-exam').value;
