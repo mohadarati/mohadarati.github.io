@@ -185,6 +185,16 @@ button{border:0;border-radius:9px;padding:10px 15px;background:#155eef;color:whi
   </div>
 
   <div class="panel">
+    <h2>استيراد نقاط الطلبة من Excel</h2>
+    <p>اختر ملف Points.xlsx الذي يحتوي على الأعمدة بالترتيب: اللقب، الاسم، رقم التسجيل، الفوج، نقطة الحضور، نقطة البحث، نقطة الامتحان، المعدل.</p>
+    <p class="note">يُعتمد المعدل الموجود في العمود H كما هو، ولا يعيد الموقع حسابه. تتم مطابقة الطالب برقم التسجيل، وإعادة رفع الملف تحدّث نقاطه دون إنشاء سجل مكرر.</p>
+    <label>ملف النقاط Excel<input type="file" id="grades-excel" accept=".xlsx,.xls,.csv"></label>
+    <button type="button" id="import-grades">استيراد النقاط إلى قاعدة البيانات</button>
+    <div id="grades-status" class="status hidden" role="status"></div>
+    <div id="grades-report"></div>
+  </div>
+
+  <div class="panel">
     <h2>الامتحانات المنشأة</h2>
     <div id="exam-list">جارٍ التحميل…</div>
   </div>
@@ -1122,7 +1132,107 @@ async function importStudentsExcel() {
   }
 }
 
+async function importGradesExcel() {
+  if (!await teacher()) { status('grades-status', 'انتهت الجلسة أو لا تملك الصلاحية.'); return; }
+  const fileInput = $('grades-excel');
+  const file = fileInput.files?.[0];
+  const reportBox = $('grades-report');
+  reportBox.innerHTML = '';
+  if (!file) { status('grades-status', 'يرجى اختيار ملف Excel أولاً.'); return; }
+  if (typeof XLSX === 'undefined') { status('grades-status', 'تعذر تحميل مكتبة Excel.'); return; }
+
+  const btn = $('import-grades');
+  btn.disabled = true;
+  try {
+    status('grades-status', 'جارٍ قراءة ملف النقاط...');
+    const buffer = await file.arrayBuffer();
+    const workbook = XLSX.read(buffer, { type: 'array', cellDates: true });
+    const sheetName = workbook.SheetNames.includes('Feuil1') ? 'Feuil1' : workbook.SheetNames[0];
+    const sheet = workbook.Sheets[sheetName];
+    if (!sheet) throw new Error('لم يتم العثور على ورقة بيانات داخل الملف.');
+    const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '', raw: false });
+    if (!rows.length || rows.length < 2) throw new Error('الملف لا يحتوي على صفوف طلبة.');
+
+    const expected = ['اللقب', 'الاسم', 'رقم التسجيل', 'الفوج', 'نقطة الحضور', 'نقطة البحث', 'نقطة الامتحان', 'المعدل'];
+    const normalize = v => String(v ?? '').trim().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/\s+/g, ' ');
+    const header = rows[0].map(normalize);
+    const headerLooksValid = header.length >= 8 &&
+      normalize(header[0]).includes('لقب') && normalize(header[1]).includes('اسم') &&
+      normalize(header[2]).includes('رقم') && normalize(header[3]).includes('فوج') &&
+      (normalize(header[4]).includes('حضور') || normalize(header[4]).includes('حظور')) && normalize(header[5]).includes('بحث') &&
+      normalize(header[6]).includes('امتحان') && normalize(header[7]).includes('معدل');
+    if (!headerLooksValid) {
+      throw new Error('عناوين الأعمدة غير مطابقة. يجب أن تكون الأعمدة الثمانية بالترتيب المعتمد في ملف Points.xlsx.');
+    }
+
+    const parseNumber = (value, label, rowNumber) => {
+      const raw = String(value ?? '').trim().replace(',', '.');
+      if (!raw) throw new Error('السطر ' + rowNumber + ': خانة ' + label + ' فارغة.');
+      const n = Number(raw);
+      if (!Number.isFinite(n) || n < 0) throw new Error('السطر ' + rowNumber + ': قيمة ' + label + ' غير صحيحة.');
+      return n;
+    };
+
+    const parsed = [];
+    const seen = new Set();
+    const rowErrors = [];
+    for (let i = 1; i < rows.length; i++) {
+      const row = rows[i] || [];
+      if (row.slice(0, 8).every(v => String(v ?? '').trim() === '')) continue;
+      const excelRow = i + 1;
+      try {
+        const registrationNumber = String(row[2] ?? '').trim().replace(/\.0$/, '').replace(/\s/g, '').padStart(8, '0');
+        if (!/^[0-9]{8}$/.test(registrationNumber)) throw new Error('رقم التسجيل يجب أن يتكون من 8 أرقام.');
+        if (seen.has(registrationNumber)) throw new Error('رقم التسجيل مكرر داخل الملف.');
+        seen.add(registrationNumber);
+        parsed.push({
+          row: excelRow, registration_number: registrationNumber,
+          attendance_score: parseNumber(row[4], 'نقطة الحضور', excelRow),
+          research_score: parseNumber(row[5], 'نقطة البحث', excelRow),
+          exam_score: parseNumber(row[6], 'نقطة الامتحان', excelRow),
+          final_average: parseNumber(row[7], 'المعدل', excelRow)
+        });
+      } catch (err) { rowErrors.push('السطر ' + excelRow + ': ' + err.message); }
+    }
+    if (!parsed.length) throw new Error(rowErrors.length ? rowErrors.join(' | ') : 'لا توجد صفوف صالحة للاستيراد.');
+
+    status('grades-status', 'تمت قراءة ' + parsed.length + ' طالباً. جارٍ مطابقة أرقام التسجيل...');
+    const registrations = parsed.map(x => x.registration_number);
+    const { data: profiles, error: profileError } = await db.from('student_profiles')
+      .select('id, registration_number').in('registration_number', registrations);
+    if (profileError) throw new Error('تعذر البحث عن الطلبة: ' + profileError.message);
+    const profileMap = new Map((profiles || []).map(p => [String(p.registration_number).trim(), p.id]));
+
+    const records = [];
+    for (const item of parsed) {
+      const studentId = profileMap.get(item.registration_number);
+      if (!studentId) { rowErrors.push('السطر ' + item.row + ': لا يوجد طالب في قاعدة البيانات برقم التسجيل ' + item.registration_number + '.'); continue; }
+      records.push({
+        student_id: studentId, attendance_score: item.attendance_score,
+        research_score: item.research_score, exam_score: item.exam_score,
+        final_average: item.final_average, updated_at: new Date().toISOString()
+      });
+    }
+    if (!records.length) throw new Error('لم يُطابق أي رقم تسجيل طالباً موجوداً. راجع أرقام التسجيل في الملف.');
+
+    status('grades-status', 'جارٍ حفظ نقاط ' + records.length + ' طالباً في Supabase...');
+    const { error: upsertError } = await db.from('student_grades').upsert(records, { onConflict: 'student_id' });
+    if (upsertError) throw new Error('تعذر حفظ النقاط: ' + upsertError.message + ' — تأكد من تنفيذ SQL الخاص بجدول student_grades وسياسات الصلاحيات.');
+
+    let report = '<div class="status"><strong>اكتمل استيراد النقاط</strong><br>عدد الطلبة المحفوظة نقاطهم: ' + records.length + '<br>الصفوف التي لم تُستورد: ' + rowErrors.length + '</div>';
+    if (rowErrors.length) report += '<div class="question-editor"><strong>ملاحظات الصفوف:</strong><ul>' + rowErrors.map(e => '<li>' + escapeExcelText(e) + '</li>').join('') + '</ul></div>';
+    reportBox.innerHTML = report;
+    status('grades-status', 'تم حفظ نقاط ' + records.length + ' طالباً بنجاح.');
+    fileInput.value = '';
+  } catch (err) {
+    status('grades-status', 'تعذر استيراد النقاط: ' + (err.message || String(err)));
+  } finally {
+    btn.disabled = false;
+  }
+}
+
 $('import-students').addEventListener('click', importStudentsExcel);
+$('import-grades').addEventListener('click', importGradesExcel);
 $('student-form').addEventListener('submit', createStudent);
 $('reset-password-form').addEventListener('submit', resetStudentPassword);
 $('change-group-form').addEventListener('submit', changeStudentGroup);
