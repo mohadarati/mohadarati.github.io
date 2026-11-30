@@ -1216,15 +1216,32 @@ const profileMap = new Map(
   ])
 );
 
-    const records = [];
-    for (const item of parsed) {
-      const studentId = profileMap.get(item.registration_number);
-      if (!studentId) { rowErrors.push('السطر ' + item.row + ': لا يوجد طالب في قاعدة البيانات برقم التسجيل ' + item.registration_number + '.'); continue; }
-      records.push({
-        student_id: studentId, attendance_score: item.attendance_score,
-        research_score: item.research_score, exam_score: item.exam_score,
-        final_average: item.final_average, updated_at: new Date().toISOString()
-      });
+    
+const records = [];
+
+for (const item of parsed) {
+  const registrationNumber = String(item.registration_number).trim();
+  const studentId = profileMap.get(registrationNumber);
+
+  if (!studentId) {
+    rowErrors.push(
+      'السطر ' + item.row +
+      ': لا يوجد طالب في قاعدة البيانات برقم التسجيل ' +
+      registrationNumber + '.'
+    );
+    continue;
+  }
+
+  records.push({
+    student_id: studentId,
+    attendance_score: item.attendance_score,
+    research_score: item.research_score,
+    exam_score: item.exam_score,
+    final_average: item.final_average,
+    updated_at: new Date().toISOString()
+  });
+}
+
     }
     if (!records.length) throw new Error('لم يُطابق أي رقم تسجيل طالباً موجوداً. راجع أرقام التسجيل في الملف.');
 
