@@ -34,6 +34,11 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .status{padding:12px;background:#eaf1ff;border-radius:10px;margin:12px 0;line-height:1.8;display:none}
 .hidden{display:none!important}
 .score{font-size:25px;color:#155eef;font-weight:800}
+.grades-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.grade-item{background:#f4f7fc;border:1px solid #e3eaf5;border-radius:12px;padding:13px;text-align:center}
+.grade-item span{display:block;color:#7183a2;font-size:13px;margin-bottom:5px}
+.grade-item strong{font-size:23px;color:#155eef}
+@media(max-width:560px){.grades-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){
 .panel{padding:16px}
 header{align-items:flex-start;flex-direction:column}
@@ -78,6 +83,11 @@ header{align-items:flex-start;flex-direction:column}
 </div>
 <button class="secondary" id="logout-btn">تسجيل الخروج</button>
 </div>
+<section class="panel" id="student-grades-panel">
+  <h2>نقاطي الدراسية</h2>
+  <p class="note">هذه النقاط أدرجها الأستاذ، ولا تظهر إلا لصاحب الحساب المسجل.</p>
+  <div id="student-grades-content" class="status" style="display:block">جارٍ تحميل نقاطك…</div>
+</section>
 <div id="exam-list" class="panel">جارٍ تحميل الامتحانات…</div>
 </section>
 
@@ -204,6 +214,47 @@ function buildExamOrder(examId,regNumber,questions,shuffleQ,shuffleO){
 /* ============================================================
    تحميل الامتحانات
    ============================================================ */
+
+/* ============================================================
+   عرض النقاط الدراسية للطالب الحالي
+   صلاحية RLS في Supabase هي التي تحدد السجل الذي يمكن قراءته
+   ============================================================ */
+async function loadStudentGrades(){
+  const box = $('student-grades-content');
+  box.style.display = 'block';
+  box.textContent = 'جارٍ تحميل نقاطك…';
+
+  const { data, error } = await db
+    .from('student_grades')
+    .select('attendance_score,research_score,exam_score,final_average')
+    .maybeSingle();
+
+  if(error){
+    box.textContent = 'تعذر تحميل النقاط: ' + error.message +
+      ' — تحقق من تنفيذ إعدادات جدول student_grades وسياسات الأمان.';
+    return;
+  }
+
+  if(!data){
+    box.textContent = 'لم يقم الأستاذ بإدراج نقاطك بعد.';
+    return;
+  }
+
+  const fmt = value => Number(value).toLocaleString('ar-DZ', {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2
+  });
+
+  box.innerHTML = `
+    <div class="grades-grid">
+      <div class="grade-item"><span>نقطة الحضور</span><strong>${fmt(data.attendance_score)}</strong></div>
+      <div class="grade-item"><span>نقطة البحث</span><strong>${fmt(data.research_score)}</strong></div>
+      <div class="grade-item"><span>نقطة الامتحان</span><strong>${fmt(data.exam_score)}</strong></div>
+      <div class="grade-item"><span>المعدل</span><strong>${fmt(data.final_average)}</strong></div>
+    </div>
+    <p class="note" style="margin-bottom:0">المعدل معروض كما أدخله الأستاذ من ملف النقاط.</p>
+  `;
+}
 
 async function loadExams(){
 
@@ -679,6 +730,7 @@ return;
 }
 hideStatus('auth-status');
 showOnly('student-view');
+await loadStudentGrades();
 await loadExams();
 
 }catch(err){
@@ -756,6 +808,7 @@ return;
 
 if(data.session){
 showOnly('student-view');
+await loadStudentGrades();
 await loadExams();
 }else{
 showOnly('auth-panel');
