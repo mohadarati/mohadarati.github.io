@@ -1197,11 +1197,24 @@ async function importGradesExcel() {
     if (!parsed.length) throw new Error(rowErrors.length ? rowErrors.join(' | ') : 'لا توجد صفوف صالحة للاستيراد.');
 
     status('grades-status', 'تمت قراءة ' + parsed.length + ' طالباً. جارٍ مطابقة أرقام التسجيل...');
-    const registrations = parsed.map(x => x.registration_number);
-    const { data: profiles, error: profileError } = await db.from('student_profiles')
-      .select('id, registration_number').in('registration_number', registrations);
-    if (profileError) throw new Error('تعذر البحث عن الطلبة: ' + profileError.message);
-    const profileMap = new Map((profiles || []).map(p => [String(p.registration_number).trim(), p.id]));
+    
+const registrations = parsed.map(x => x.registration_number);
+
+const { data: profiles, error: profileError } = await db
+  .from('student_profiles')
+  .select('user_id, registration_number')
+  .in('registration_number', registrations);
+
+if (profileError) {
+  throw new Error('تعذر البحث عن الطلبة: ' + profileError.message);
+}
+
+const profileMap = new Map(
+  (profiles || []).map(p => [
+    String(p.registration_number).trim(),
+    p.user_id
+  ])
+);
 
     const records = [];
     for (const item of parsed) {
