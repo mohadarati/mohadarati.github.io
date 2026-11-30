@@ -1241,8 +1241,6 @@ for (const item of parsed) {
     updated_at: new Date().toISOString()
   });
 }
-
-    }
     if (!records.length) throw new Error('لم يُطابق أي رقم تسجيل طالباً موجوداً. راجع أرقام التسجيل في الملف.');
 
     status('grades-status', 'جارٍ حفظ نقاط ' + records.length + ' طالباً في Supabase...');
