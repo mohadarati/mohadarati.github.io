@@ -235,13 +235,6 @@ footer{background:#eaf1ff;color:#5f7395;border-top:1px solid #dce7f8;text-align:
 <!-- لوحة إعلانات الأستاذ -->
 <div class="announcements-box" id="announcements">
     <h2>📢 إعلانات الأستاذ</h2>
-    
-    <!-- ✅ المؤقت التنازلي -->
-    <div id="countdown-timer" class="countdown-timer">
-        <span class="countdown-label">⏳ الوقت المتبقي:</span>
-        <span id="countdown-display">جارٍ التحميل...</span>
-    </div>
-    
     <div id="announcements-list">
         جاري تحميل الإعلانات...
     </div>
@@ -435,7 +428,6 @@ loadBooks();loadResearch();
         const distance = targetDate - now;
 
         if (distance < 0) {
-            display.textContent = '⛔ انتهى الوقت!';
             display.classList.add('countdown-expired');
             return;
         }
