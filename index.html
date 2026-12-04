@@ -250,6 +250,7 @@ footer{background:#eaf1ff;color:#5f7395;border-top:1px solid #dce7f8;text-align:
     </div>
 </div>
 </header>
+    <button id="install-btn" class="sound-btn" style="display:none" type="button">📲 ثبّت التطبيق</button>
 <section class="hero" id="home">
   <div class="hero-inner">
     <div class="eyebrow">فضاء المقياس الدراسي</div>
@@ -442,7 +443,19 @@ db.channel('announcements-live')
         if (payload.eventType === 'INSERT' && soundEnabled) playAnnouncementSound();
     })
     .subscribe();
-
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    document.getElementById('install-btn').style.display = 'block';
+});
+document.getElementById('install-btn').addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    document.getElementById('install-btn').style.display = 'none';
+});
 // تسجيل Service Worker (تطبيق ويب قابل للتثبيت)
 if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(console.error);
