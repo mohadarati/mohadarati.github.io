@@ -250,7 +250,9 @@ footer{background:#eaf1ff;color:#5f7395;border-top:1px solid #dce7f8;text-align:
     </div>
 </div>
 </header>
-    <button id="install-btn" class="sound-btn" style="display:none" type="button">📲 ثبّت التطبيق</button>
+    <button id="install-btn" class="sound-btn" type="button">📲 ثبّت التطبيق</button>
+<div id="install-help" style="display:none;text-align:center;font-size:13px;color:#7183a2;margin-top:6px"></div>
+    
 <section class="hero" id="home">
   <div class="hero-inner">
     <div class="eyebrow">فضاء المقياس الدراسي</div>
@@ -444,17 +446,38 @@ db.channel('announcements-live')
     })
     .subscribe();
 let deferredPrompt = null;
+const installBtn = document.getElementById('install-btn');
+const installHelp = document.getElementById('install-help');
+const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+
+if (isStandalone) installBtn.style.display = 'none';
+
 window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPrompt = e;
-    document.getElementById('install-btn').style.display = 'block';
 });
-document.getElementById('install-btn').addEventListener('click', async () => {
-    if (!deferredPrompt) return;
-    deferredPrompt.prompt();
-    await deferredPrompt.userChoice;
-    deferredPrompt = null;
-    document.getElementById('install-btn').style.display = 'none';
+window.addEventListener('appinstalled', () => { installBtn.style.display = 'none'; });
+
+installBtn.addEventListener('click', async () => {
+    if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        return;
+    }
+    const ua = navigator.userAgent;
+    let msg;
+    if (/iPhone|iPad|iPod/.test(ua)) {
+        msg = 'اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».';
+    } else if (/Firefox/.test(ua) && /Android/.test(ua)) {
+        msg = 'من قائمة المتصفح ⋮ اختر «تثبيت».';
+    } else if (/Firefox/.test(ua)) {
+        msg = 'متصفح Firefox على الحاسوب لا يدعم التثبيت. افتح الموقع في Chrome أو Edge.';
+    } else {
+        msg = 'من قائمة المتصفح ⋮ اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';
+    }
+    installHelp.textContent = msg;
+    installHelp.style.display = 'block';
 });
 // تسجيل Service Worker (تطبيق ويب قابل للتثبيت)
 if ('serviceWorker' in navigator) {
