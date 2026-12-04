@@ -219,7 +219,16 @@ footer{background:#eaf1ff;color:#5f7395;border-top:1px solid #dce7f8;text-align:
     font-size: 15px !important;
     font-weight: 800;
 }
+
+/* زر صوت الإعلانات */
+.sound-btn{display:block;margin:0 auto 12px;background:#fff8e8;color:#b7791f;border:1px solid #e0a12e;border-radius:30px;padding:7px 16px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.sound-btn.on{background:#e0a12e;color:#fff}
 </style>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#155eef">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 </head>
 <body>
 <div class="app">
@@ -235,6 +244,7 @@ footer{background:#eaf1ff;color:#5f7395;border-top:1px solid #dce7f8;text-align:
 <!-- لوحة إعلانات الأستاذ -->
 <div class="announcements-box" id="announcements">
     <h2>📢 إعلانات الأستاذ</h2>
+    <button id="sound-toggle" class="sound-btn" type="button">🔕 تفعيل صوت الإعلانات</button>
     <div id="announcements-list">
         جاري تحميل الإعلانات...
     </div>
@@ -372,14 +382,71 @@ async function loadAnnouncements() {
 // تحميل الإعلانات عند فتح الصفحة
 loadAnnouncements();
 
-// تحديث الإعلانات تلقائيًا
+// ===== صوت الإعلانات =====
+let audioCtx = null;
+let soundEnabled = false;
+try { soundEnabled = localStorage.getItem('announceSound') === 'on'; } catch (e) {}
+
+function getAudioCtx() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+}
+
+function playAnnouncementSound() {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    [[880, 0], [1175, 0.2]].forEach(([freq, delay]) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.0001, now + delay);
+        gain.gain.exponentialRampToValueAtTime(0.3, now + delay + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + delay + 0.4);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + delay);
+        osc.stop(now + delay + 0.45);
+    });
+}
+
+function updateSoundButton() {
+    const btn = document.getElementById('sound-toggle');
+    if (!btn) return;
+    btn.classList.toggle('on', soundEnabled);
+    btn.textContent = soundEnabled ? '🔔 صوت الإعلانات مفعّل' : '🔕 تفعيل صوت الإعلانات';
+}
+
+document.getElementById('sound-toggle').addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
+    try { localStorage.setItem('announceSound', soundEnabled ? 'on' : 'off'); } catch (e) {}
+    updateSoundButton();
+    if (soundEnabled) playAnnouncementSound(); // معاينة الصوت
+});
+// المتصفح يشترط تفاعل المستخدم قبل تشغيل الصوت
+document.addEventListener('pointerdown', () => { if (soundEnabled) getAudioCtx(); }, { once: true });
+updateSoundButton();
+
+// تحديث الإعلانات تلقائيًا + صوت عند إضافة إعلان جديد
 db.channel('announcements-live')
     .on('postgres_changes', {
         event: '*',
         schema: 'public',
         table: 'announcements'
-    }, () => loadAnnouncements())
+    }, (payload) => {
+        loadAnnouncements();
+        if (payload.eventType === 'INSERT' && soundEnabled) playAnnouncementSound();
+    })
     .subscribe();
+
+// تسجيل Service Worker (تطبيق ويب قابل للتثبيت)
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(console.error);
+}
 
 document.getElementById('search').addEventListener('input', renderLectures);
 loadLectures();
