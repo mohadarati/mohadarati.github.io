@@ -66,9 +66,8 @@ body{margin:0;background:#f8f5ec;font-family:'Amiri',serif}
     height: 21%;
     cursor: pointer;
     border-radius: 50%;
-    transition: background 0.2s;
+    z-index: 999 !important; /* هذا السطر يضمن أن الأزرار فوق كل شيء */
 }
-.portal-hotspot:hover { background: rgba(197, 160, 89, 0.2); }
 
 /* شريط العودة للواجهة */
 #back-btn-bar { display: none; text-align: center; margin: 20px auto; }
