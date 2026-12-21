@@ -139,10 +139,7 @@ footer{margin-top:auto;background:#eef5f0;color:#4a6350;border-top:1px solid #d5
 
     <!-- صندوق الإعلانات الحية -->
     <div id="live-ads-wrapper">
-        <div style="text-align: left;">
-            <button id="sound-toggle" class="sound-btn-mini on" type="button">🔔 الصوت مفعّل</button>
-        </div>
-        <div id="announcements-list"></div>
+                <div id="announcements-list"></div>
     </div>
 
     <!-- الأزرار الأربعة -->
@@ -274,13 +271,6 @@ function playAnnouncementSound() {
         osc.connect(gain); gain.connect(ctx.destination);
         osc.start(now + delay); osc.stop(now + delay + 0.45);
     });
-}
-function updateSoundButton() {
-    const btn = document.getElementById('sound-toggle');
-    if (!btn) return;
-    btn.classList.toggle('on', soundEnabled);
-    btn.textContent = soundEnabled ? '🔔 الصوت مفعّل' : '🔕 تفعيل الصوت';
-}
 document.getElementById('sound-toggle').addEventListener('click', () => {
     soundEnabled = !soundEnabled;
     try { localStorage.setItem('announceSound', soundEnabled ? 'on' : 'off'); } catch (e) {}
