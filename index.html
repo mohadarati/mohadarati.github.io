@@ -121,6 +121,64 @@ footer{margin-top:auto;background:#eef5f0;color:#4a6350;border-top:1px solid #d5
   #live-ads-wrapper .announcement-item p { font-size: 10px; }
 }
 @media(max-width:540px){ .grid{grid-template-columns:1fr} }
+/* جعل الواجهة تملأ شاشة الهاتف بالكامل */
+@media (max-width: 768px) {
+    #hero-portal {
+        margin: 0 !important;
+        border-radius: 0 !important;
+        min-height: 92vh; /* ملء ارتفاع شاشة الهاتف */
+        background: url('bg.jpg') no-repeat right center / cover; /* تكبير الخلفية لملء الشاشة */
+    }
+    
+    /* إخفاء الصورة العادية في الهاتف واستخدام الخلفية الممتلئة بدلاً منها */
+    #hero-portal .bg-img {
+        display: none !important;
+    }
+
+    /* تكبير صندوق الإعلانات ليصبح واضحاً ومقروءاً في الهاتف */
+    #live-ads-wrapper {
+        top: 22% !important;
+        right: 5% !important;
+        width: 90% !important;
+        height: 45% !important;
+        background: rgba(255, 255, 255, 0.88);
+        border: 2px solid #c5a059;
+        border-radius: 12px;
+        padding: 12px !important;
+    }
+
+    #live-ads-wrapper .announcement-item h3 { font-size: 15px !important; }
+    #live-ads-wrapper .announcement-item p { font-size: 13px !important; }
+
+    /* إعادة ترتيب الأزرار الأربعة كشريط واضح في أسفل شاشة الهاتف */
+    .portal-hotspot {
+        bottom: 4% !important;
+        height: 11% !important;
+        width: 21% !important;
+        border-radius: 12px !important;
+        background: rgba(30, 77, 43, 0.9) !important;
+        border: 1.5px solid #c5a059;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        color: #fff !important;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    /* توزيع الأزرار الأربعة بالتساوي على عرض شاشة الهاتف */
+    .portal-hotspot:nth-of-type(1) { right: 3% !important; }   /* بحوث */
+    .portal-hotspot:nth-of-type(2) { right: 27% !important; }  /* محاضرات */
+    .portal-hotspot:nth-of-type(3) { right: 51% !important; }  /* امتحانات */
+    .portal-hotspot:nth-of-type(4) { right: 75% !important; }  /* كتب */
+
+    /* إظهار اسم كل زر بداخله على الهاتف */
+    .portal-hotspot::after {
+        content: attr(title);
+    }
+}
+
 </style>
 </head>
 <body>
