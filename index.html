@@ -127,34 +127,33 @@ footer{margin-top:auto;background:#eef5f0;color:#4a6350;border-top:1px solid #d5
         margin: 0 !important;
         border-radius: 0 !important;
         width: 100vw !important;
-        height: 100vh !important; /* ملء كامل ارتفاع شاشة الهاتف */
-        background-image: url('./bg.jpg') !important;
-        background-size: cover !important;
-        background-position: right center !important;
-        background-repeat: no-repeat !important;
-    }
-    
-    #hero-portal .bg-img {
-        display: none !important;
+        height: 100vh !important;
+        overflow: hidden !important;
     }
 
-    /* صندوق الإعلانات في منتصف شاشة الهاتف */
+    /* إبقاء الصورة ظاهرة وتمديدها لملء شاشة الهاتف بالكامل */
+    #hero-portal .bg-img {
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: right center !important;
+    }
+
+    /* صندوق الإعلانات */
     #live-ads-wrapper {
         top: 18% !important;
         right: 5% !important;
         width: 90% !important;
-        height: 52% !important;
+        height: 50% !important;
         background: rgba(255, 255, 255, 0.92) !important;
         border: 2px solid #c5a059 !important;
         border-radius: 14px !important;
         padding: 12px !important;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        z-index: 10;
     }
 
-    #live-ads-wrapper .announcement-item h3 { font-size: 16px !important; }
-    #live-ads-wrapper .announcement-item p { font-size: 14px !important; }
-
-    /* الأزرار الأربعة في أسفل شاشة الهاتف */
+    /* الأزرار الأربعة في الأسفل */
     .portal-hotspot {
         bottom: 5% !important;
         height: 55px !important;
@@ -176,10 +175,7 @@ footer{margin-top:auto;background:#eef5f0;color:#4a6350;border-top:1px solid #d5
     .portal-hotspot:nth-of-type(2) { right: 26.5% !important; }
     .portal-hotspot:nth-of-type(3) { right: 51% !important; }
     .portal-hotspot:nth-of-type(4) { right: 75.5% !important; }
-
-    .portal-hotspot::after {
-        content: attr(title);
-    }
+    .portal-hotspot::after { content: attr(title); }
 }
 
 </style>
