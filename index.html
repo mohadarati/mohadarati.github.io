@@ -126,54 +126,57 @@ footer{margin-top:auto;background:#eef5f0;color:#4a6350;border-top:1px solid #d5
     #hero-portal {
         margin: 0 !important;
         border-radius: 0 !important;
-        min-height: 92vh; /* ملء ارتفاع شاشة الهاتف */
-        background: url('bg.jpg') no-repeat right center / cover; /* تكبير الخلفية لملء الشاشة */
+        width: 100vw !important;
+        height: 100vh !important; /* ملء كامل ارتفاع شاشة الهاتف */
+        background-image: url('./bg.jpg') !important;
+        background-size: cover !important;
+        background-position: right center !important;
+        background-repeat: no-repeat !important;
     }
     
-    /* إخفاء الصورة العادية في الهاتف واستخدام الخلفية الممتلئة بدلاً منها */
     #hero-portal .bg-img {
         display: none !important;
     }
 
-    /* تكبير صندوق الإعلانات ليصبح واضحاً ومقروءاً في الهاتف */
+    /* صندوق الإعلانات في منتصف شاشة الهاتف */
     #live-ads-wrapper {
-        top: 22% !important;
+        top: 18% !important;
         right: 5% !important;
         width: 90% !important;
-        height: 45% !important;
-        background: rgba(255, 255, 255, 0.88);
-        border: 2px solid #c5a059;
-        border-radius: 12px;
+        height: 52% !important;
+        background: rgba(255, 255, 255, 0.92) !important;
+        border: 2px solid #c5a059 !important;
+        border-radius: 14px !important;
         padding: 12px !important;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
     }
 
-    #live-ads-wrapper .announcement-item h3 { font-size: 15px !important; }
-    #live-ads-wrapper .announcement-item p { font-size: 13px !important; }
+    #live-ads-wrapper .announcement-item h3 { font-size: 16px !important; }
+    #live-ads-wrapper .announcement-item p { font-size: 14px !important; }
 
-    /* إعادة ترتيب الأزرار الأربعة كشريط واضح في أسفل شاشة الهاتف */
+    /* الأزرار الأربعة في أسفل شاشة الهاتف */
     .portal-hotspot {
-        bottom: 4% !important;
-        height: 11% !important;
-        width: 21% !important;
+        bottom: 5% !important;
+        height: 55px !important;
+        width: 22% !important;
         border-radius: 12px !important;
-        background: rgba(30, 77, 43, 0.9) !important;
-        border: 1.5px solid #c5a059;
+        background: #1e4d2b !important;
+        border: 1.5px solid #c5a059 !important;
         display: flex !important;
-        align-items: center;
-        justify-content: center;
+        align-items: center !important;
+        justify-content: center !important;
         color: #fff !important;
-        text-decoration: none;
-        font-size: 14px;
-        font-weight: bold;
+        text-decoration: none !important;
+        font-size: 14px !important;
+        font-weight: bold !important;
+        z-index: 10;
     }
 
-    /* توزيع الأزرار الأربعة بالتساوي على عرض شاشة الهاتف */
-    .portal-hotspot:nth-of-type(1) { right: 3% !important; }   /* بحوث */
-    .portal-hotspot:nth-of-type(2) { right: 27% !important; }  /* محاضرات */
-    .portal-hotspot:nth-of-type(3) { right: 51% !important; }  /* امتحانات */
-    .portal-hotspot:nth-of-type(4) { right: 75% !important; }  /* كتب */
+    .portal-hotspot:nth-of-type(1) { right: 2% !important; }
+    .portal-hotspot:nth-of-type(2) { right: 26.5% !important; }
+    .portal-hotspot:nth-of-type(3) { right: 51% !important; }
+    .portal-hotspot:nth-of-type(4) { right: 75.5% !important; }
 
-    /* إظهار اسم كل زر بداخله على الهاتف */
     .portal-hotspot::after {
         content: attr(title);
     }
