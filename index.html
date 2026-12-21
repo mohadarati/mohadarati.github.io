@@ -126,57 +126,59 @@ footer{margin-top:auto;background:#eef5f0;color:#4a6350;border-top:1px solid #d5
     #hero-portal {
         margin: 0 !important;
         border-radius: 0 !important;
-        width: 100vw !important;
-        height: 100vh !important;
-        overflow: hidden !important;
+        width: 100% !important;
+        height: auto !important; /* ترك الارتفاع يتكيف تلقائياً */
+        min-height: 100vh !important;
+        background-color: #f8f5ec !important; /* لون خلفية متناسق مع الصورة */
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
     }
 
-    /* إبقاء الصورة ظاهرة وتمديدها لملء شاشة الهاتف بالكامل */
+    /* إظهار الصورة كاملة بعرض شاشة الهاتف دون قص */
     #hero-portal .bg-img {
         display: block !important;
         width: 100% !important;
-        height: 100% !important;
-        object-fit: cover !important;
-        object-position: right center !important;
+        height: auto !important;
+        object-fit: contain !important;
     }
 
-    /* صندوق الإعلانات */
+    /* وضع صندوق الإعلانات تحت الصورة مباشرة بشكل أنيق */
     #live-ads-wrapper {
-        top: 18% !important;
-        right: 5% !important;
-        width: 90% !important;
-        height: 50% !important;
-        background: rgba(255, 255, 255, 0.92) !important;
+        position: relative !important;
+        top: auto !important;
+        right: auto !important;
+        width: 92% !important;
+        height: auto !important;
+        max-height: 280px !important;
+        margin: 15px auto !important;
+        background: #ffffff !important;
         border: 2px solid #c5a059 !important;
         border-radius: 14px !important;
         padding: 12px !important;
-        z-index: 10;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
     }
 
-    /* الأزرار الأربعة في الأسفل */
+    /* تجميع الأزرار الأربعة في صف منظم أسفل الإعلانات */
     .portal-hotspot {
-        bottom: 5% !important;
-        height: 55px !important;
+        position: static !important;
+        display: inline-flex !important;
         width: 22% !important;
-        border-radius: 12px !important;
+        height: 48px !important;
+        margin: 10px 1% 20px !important;
+        border-radius: 10px !important;
         background: #1e4d2b !important;
         border: 1.5px solid #c5a059 !important;
-        display: flex !important;
         align-items: center !important;
         justify-content: center !important;
         color: #fff !important;
         text-decoration: none !important;
-        font-size: 14px !important;
+        font-size: 13px !important;
         font-weight: bold !important;
-        z-index: 10;
     }
-
-    .portal-hotspot:nth-of-type(1) { right: 2% !important; }
-    .portal-hotspot:nth-of-type(2) { right: 26.5% !important; }
-    .portal-hotspot:nth-of-type(3) { right: 51% !important; }
-    .portal-hotspot:nth-of-type(4) { right: 75.5% !important; }
     .portal-hotspot::after { content: attr(title); }
 }
+
 
 </style>
 </head>
