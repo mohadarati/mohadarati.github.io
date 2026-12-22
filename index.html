@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head>
-<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<html lang="ar" dir="rtl">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -20,7 +20,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
 
-<link href="index_files/css2_oYqh.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 
 <style>
 :root{font-family:'Amiri',serif;color:#172b4d;background:#f4f7fc}
@@ -219,16 +219,7 @@ footer{background:#eaf1ff;color:#5f7395;border-top:1px solid #dce7f8;text-align:
     font-size: 15px !important;
     font-weight: 800;
 }
-
-/* زر صوت الإعلانات */
-.sound-btn{display:block;margin:0 auto 12px;background:#fff8e8;color:#b7791f;border:1px solid #e0a12e;border-radius:30px;padding:7px 16px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
-.sound-btn.on{background:#e0a12e;color:#fff}
 </style>
-<link rel="manifest" href="https://mohadarati.github.io/manifest.json">
-<meta name="theme-color" content="#155eef">
-<link rel="apple-touch-icon" href="https://mohadarati.github.io/icons/icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
 </head>
 <body>
 <div class="app">
@@ -239,264 +230,48 @@ footer{background:#eaf1ff;color:#5f7395;border-top:1px solid #dce7f8;text-align:
   <a href="#lectures">المحاضرات</a>
   <a href="#books">الكتب</a>
   <a href="#research">رزنامة البحوث</a>
-  <a href="https://mohadarati.github.io/exam.html">الامتحانات</a>
-  <a href="https://tanzil.net/" target="_blank" rel="noopener noreferrer">القرآن الكريم</a>
-  <a href="https://dorar.net/hadith" target="_blank" rel="noopener noreferrer">الموسوعة الحديثية</a>
-  <a href="https://corpus.quran.com/" target="_blank" rel="noopener noreferrer">القرآن الكريم صرفًا ونحوًا</a>
+  <a href="./exam.html">الامتحانات</a>
 </nav>
 <!-- لوحة إعلانات الأستاذ -->
 <div class="announcements-box" id="announcements">
     <h2>📢 إعلانات الأستاذ</h2>
-     
+    
+    <!-- ✅ المؤقت التنازلي -->
+    <div id="countdown-timer" class="countdown-timer">
+        <span class="countdown-label">⏳ الوقت المتبقي:</span>
+        <span id="countdown-display">جارٍ التحميل...</span>
+    </div>
+    
     <div id="announcements-list">
         جاري تحميل الإعلانات...
     </div>
- </div>    
+</div>
 </header>
-    <div id="install-help" style="display:none;text-align:center;font-size:13px;color:#7183a2;margin-top:6px"></div>
-  <p>
-  <a href="Mohadarati.apk" download>📱 تحميل تطبيق أندرويد</a><br>
-  <a href="Mohadarati.exe" download>💻 تحميل برنامج ويندوز</a><br>
-  🍏 للآيفون: افتح الموقع في Safari ثم مشاركة ← إضافة إلى الشاشة الرئيسية
- </p> 
-    
 <section class="hero" id="home">
   <div class="hero-inner">
     <div class="eyebrow">فضاء المقياس الدراسي</div>
     <h1>محاضرات في مقياس<br>البرمجيات الحرة والبرمجيات مفتوحة المصدر</h1>
     <p>مرحباً بكم في فضاء المقياس. تجدون هنا المحاضرات مرتبة في مكان واحد، مع إمكانية الاطلاع عليها وتحميلها.</p>
     <button class="primary-btn" onclick="document.getElementById('lectures').scrollIntoView({behavior:'smooth'})">استكشف المحاضرات ←</button>
-    <div class="stats"><div class="stat"><strong id="stat-count">10</strong><span>محاضرات متاحة</span></div><div class="stat"><strong>24/7</strong><span>اطلاع في أي وقت</span></div><div class="stat"><strong>PDF</strong><span>ملفات قابلة للتحميل</span></div></div>
+    <div class="stats"><div class="stat"><strong id="stat-count">00</strong><span>محاضرات متاحة</span></div><div class="stat"><strong>24/7</strong><span>اطلاع في أي وقت</span></div><div class="stat"><strong>PDF</strong><span>ملفات قابلة للتحميل</span></div></div>
   </div>
 </section>
 <main>
   <section class="panel" id="lectures">
-    <div class="section-head" style="margin-top:0"><div><h2>محاضرات المقياس</h2><div class="muted">جميع المحاضرات تخص مقياس البرمجيات الحرة والبرمجيات مفتوحة المصدر</div></div><span class="muted" id="result-count">10 محاضرة</span></div>
+    <div class="section-head" style="margin-top:0"><div><h2>محاضرات المقياس</h2><div class="muted">جميع المحاضرات تخص مقياس البرمجيات الحرة والبرمجيات مفتوحة المصدر</div></div><span class="muted" id="result-count">جارٍ التحميل…</span></div>
     <div class="search-row"><input id="search" type="search" placeholder="ابحث عن محاضرة أو كلمة مفتاحية…"></div>
     <div class="filters"><span class="chip">مرتبة رقمياً من الأولى إلى الأخيرة</span></div>
   </section>
   <div class="section-head"><div><h2>المحاضرات</h2><div class="muted">محتوى دراسي منظم لمساعدتك على المراجعة</div></div></div>
-  <section class="grid" id="lecture-grid">
-        <article class="lecture">
-            <div class="lecture-top">
-                <span class="lecture-icon">📘</span>
-                <span class="tag">المحاضرة الأولى</span>
-            </div>
-            <div class="lecture-body">
-                <h3>البرمجيات_الحرة_والمصادر_المفتوحة</h3>
-                <p>محاضرة تعليمية متاحة للاطلاع.</p>
-                <div class="lecture-meta">
-                    <span>PDF</span>
-                    <span>1‏/11‏/2026</span>
-                </div>
-                <div class="lecture-actions">
-                    
-                        <a href="https://gbcpjzzxebzlhscdsugz.supabase.co/storage/v1/object/public/lectures-files/1598d0bf-96c3-4527-94bd-dc61efaa74cd.pdf" target="_blank" rel="noopener">اطّلع على المحاضرة</a>
-                        <a class="secondary" href="https://gbcpjzzxebzlhscdsugz.supabase.co/storage/v1/object/public/lectures-files/1598d0bf-96c3-4527-94bd-dc61efaa74cd.pdf" target="_blank" rel="noopener" download="">تحميل</a>
-                    
-                </div>
-            </div>
-        </article>
-    
-        <article class="lecture">
-            <div class="lecture-top">
-                <span class="lecture-icon">📘</span>
-                <span class="tag">المحاضرة الثانية</span>
-            </div>
-            <div class="lecture-body">
-                <h3>مقارنة بين البرمجيات الحرة والبرمجيات مفتوحة المصدر</h3>
-                <p>محاضرة تعليمية متاحة للاطلاع.</p>
-                <div class="lecture-meta">
-                    <span>PDF</span>
-                    <span>1‏/11‏/2026</span>
-                </div>
-                <div class="lecture-actions">
-                    
-                        <a href="https://gbcpjzzxebzlhscdsugz.supabase.co/storage/v1/object/public/lectures-files/189b35e6-ee54-4065-8658-e868383a4936.pdf" target="_blank" rel="noopener">اطّلع على المحاضرة</a>
-                        <a class="secondary" href="https://gbcpjzzxebzlhscdsugz.supabase.co/storage/v1/object/public/lectures-files/189b35e6-ee54-4065-8658-e868383a4936.pdf" target="_blank" rel="noopener" download="">تحميل</a>
-                    
-                </div>
-            </div>
-        </article>
-    
-        <article class="lecture">
-            <div class="lecture-top">
-                <span class="lecture-icon">📘</span>
-                <span class="tag">المحاضرة الثالثة</span>
-            </div>
-            <div class="lecture-body">
-                <h3>رخص البرمجيات وأنواعها</h3>
-                <p>محاضرة تعليمية متاحة للاطلاع.</p>
-                <div class="lecture-meta">
-                    <span>PDF</span>
-                    <span>1‏/11‏/2026</span>
-                </div>
-                <div class="lecture-actions">
-                    
-                        <a href="https://gbcpjzzxebzlhscdsugz.supabase.co/storage/v1/object/public/lectures-files/931da49b-cee3-474d-ba08-d9bdf1990005.pdf" target="_blank" rel="noopener">اطّلع على المحاضرة</a>
-                        <a class="secondary" href="https://gbcpjzzxebzlhscdsugz.supabase.co/storage/v1/object/public/lectures-files/931da49b-cee3-474d-ba08-d9bdf1990005.pdf" target="_blank" rel="noopener" download="">تحميل</a>
-                    
-                </div>
-            </div>
-        </article>
-    
-        <article class="lecture">
-            <div class="lecture-top">
-                <span class="lecture-icon">📘</span>
-                <span class="tag">المحاضرة الرابعة</span>
-            </div>
-            <div class="lecture-body">
-                <h3>أنظمة_التشغيل_</h3>
-                <p>محاضرة تعليمية متاحة للاطلاع.</p>
-                <div class="lecture-meta">
-                    <span>PDF</span>
-                    <span>1‏/11‏/2026</span>
-                </div>
-                <div class="lecture-actions">
-                    
-                        <a href="https://gbcpjzzxebzlhscdsugz.supabase.co/storage/v1/object/public/lectures-files/6799c8ee-3adf-40c1-b84a-0c819b7c539c.pdf" target="_blank" rel="noopener">اطّلع على المحاضرة</a>
-                        <a class="secondary" href="https://gbcpjzzxebzlhscdsugz.supabase.co/storage/v1/object/public/lectures-files/6799c8ee-3adf-40c1-b84a-0c819b7c539c.pdf" target="_blank" rel="noopener" download="">تحميل</a>
-                    
-                </div>
-            </div>
-        </article>
-    
-        <article class="lecture">
-            <div class="lecture-top">
-                <span class="lecture-icon">📘</span>
-                <span class="tag">المحاضرة الخامسة</span>
-            </div>
-            <div class="lecture-body">
-                <h3>مدخل الى المعلوماتية</h3>
-                <p>محاضرة تعليمية متاحة للاطلاع.</p>
-                <div class="lecture-meta">
-                    <span>PDF</span>
-                    <span>2‏/11‏/2026</span>
-                </div>
-                <div class="lecture-actions">
-                    
-                        <a href="https://gbcpjzzxebzlhscdsugz.supabase.co/storage/v1/object/public/lectures-files/54f80ade-bc8c-4786-b3d4-1c8ab29f2287.pdf" target="_blank" rel="noopener">اطّلع على المحاضرة</a>
-                        <a class="secondary" href="https://gbcpjzzxebzlhscdsugz.supabase.co/storage/v1/object/public/lectures-files/54f80ade-bc8c-4786-b3d4-1c8ab29f2287.pdf" target="_blank" rel="noopener" download="">تحميل</a>
-                    
-                </div>
-            </div>
-        </article>
-    
-        <article class="lecture">
-            <div class="lecture-top">
-                <span class="lecture-icon">📘</span>
-                <span class="tag">المحاضرة السادسة</span>
-            </div>
-            <div class="lecture-body">
-                <h3>حزم البرامج المكتبية</h3>
-                <p>محاضرة تعليمية متاحة للاطلاع.</p>
-                <div class="lecture-meta">
-                    <span>PDF</span>
-                    <span>9‏/11‏/2026</span>
-                </div>
-                <div class="lecture-actions">
-                    
-                        <a href="https://gbcpjzzxebzlhscdsugz.supabase.co/storage/v1/object/public/lectures-files/dab02b38-388a-4105-bb9d-9c1a7b9d178f.pdf" target="_blank" rel="noopener">اطّلع على المحاضرة</a>
-                        <a class="secondary" href="https://gbcpjzzxebzlhscdsugz.supabase.co/storage/v1/object/public/lectures-files/dab02b38-388a-4105-bb9d-9c1a7b9d178f.pdf" target="_blank" rel="noopener" download="">تحميل</a>
-                    
-                </div>
-            </div>
-        </article>
-    
-        <article class="lecture">
-            <div class="lecture-top">
-                <span class="lecture-icon">📘</span>
-                <span class="tag">المحاضرة السابعة</span>
-            </div>
-            <div class="lecture-body">
-                <h3>المصطلحات المتشابهة في المعلوماتية</h3>
-                <p>محاضرة تعليمية متاحة للاطلاع.</p>
-                <div class="lecture-meta">
-                    <span>PDF</span>
-                    <span>9‏/11‏/2026</span>
-                </div>
-                <div class="lecture-actions">
-                    
-                        <a href="https://gbcpjzzxebzlhscdsugz.supabase.co/storage/v1/object/public/lectures-files/837ca6e7-ce1f-4ad7-8b0a-f24def946c95.pdf" target="_blank" rel="noopener">اطّلع على المحاضرة</a>
-                        <a class="secondary" href="https://gbcpjzzxebzlhscdsugz.supabase.co/storage/v1/object/public/lectures-files/837ca6e7-ce1f-4ad7-8b0a-f24def946c95.pdf" target="_blank" rel="noopener" download="">تحميل</a>
-                    
-                </div>
-            </div>
-        </article>
-    
-        <article class="lecture">
-            <div class="lecture-top">
-                <span class="lecture-icon">📘</span>
-                <span class="tag">المحاضرة الثامنة</span>
-            </div>
-            <div class="lecture-body">
-                <h3>الفرق_بين_UNIX_و_Linux</h3>
-                <p>محاضرة تعليمية متاحة للاطلاع.</p>
-                <div class="lecture-meta">
-                    <span>PDF</span>
-                    <span>16‏/11‏/2026</span>
-                </div>
-                <div class="lecture-actions">
-                    
-                        <a href="https://gbcpjzzxebzlhscdsugz.supabase.co/storage/v1/object/public/lectures-files/88fff84f-2b5a-471b-89ec-6945d059226e.pdf" target="_blank" rel="noopener">اطّلع على المحاضرة</a>
-                        <a class="secondary" href="https://gbcpjzzxebzlhscdsugz.supabase.co/storage/v1/object/public/lectures-files/88fff84f-2b5a-471b-89ec-6945d059226e.pdf" target="_blank" rel="noopener" download="">تحميل</a>
-                    
-                </div>
-            </div>
-        </article>
-    
-        <article class="lecture">
-            <div class="lecture-top">
-                <span class="lecture-icon">📘</span>
-                <span class="tag">المحاضرة التاسعة</span>
-            </div>
-            <div class="lecture-body">
-                <h3>البرمجيات الحرة ومفتوحة المصدر في خدمة البحث العلمي في العلوم الإسلامية</h3>
-                <p>تتناول هذه المحاصرة دور البرمجيات الحرة ومفتوحة المصدر في تطوير البحث العلمي في مختلف مجالات العلوم الإسلامية، بما يشمل القرآن الكريم وعلومه، والحديث الشريف وعلومه،</p>
-                <div class="lecture-meta">
-                    <span>PDF</span>
-                    <span>6‏/12‏/2026</span>
-                </div>
-                <div class="lecture-actions">
-                    
-                        <a href="https://gbcpjzzxebzlhscdsugz.supabase.co/storage/v1/object/public/lectures-files/73fd0dab-c3ef-4586-ab10-bcb0cc8d3d76.pdf" target="_blank" rel="noopener">اطّلع على المحاضرة</a>
-                        <a class="secondary" href="https://gbcpjzzxebzlhscdsugz.supabase.co/storage/v1/object/public/lectures-files/73fd0dab-c3ef-4586-ab10-bcb0cc8d3d76.pdf" target="_blank" rel="noopener" download="">تحميل</a>
-                    
-                </div>
-            </div>
-        </article>
-    
-        <article class="lecture">
-            <div class="lecture-top">
-                <span class="lecture-icon">📘</span>
-                <span class="tag">المحاضرة العاشرة</span>
-            </div>
-            <div class="lecture-body">
-                <h3>البرمجيات الحرة في خدمة القرآن والحديث</h3>
-                <p>محاضرة متاحة للاطلاع</p>
-                <div class="lecture-meta">
-                    <span>PDF</span>
-                    <span>13‏/12‏/2026</span>
-                </div>
-                <div class="lecture-actions">
-                    
-                        <a href="https://gbcpjzzxebzlhscdsugz.supabase.co/storage/v1/object/public/lectures-files/4027a980-3adf-4b12-8986-7735b3f9518c.pdf" target="_blank" rel="noopener">اطّلع على المحاضرة</a>
-                        <a class="secondary" href="https://gbcpjzzxebzlhscdsugz.supabase.co/storage/v1/object/public/lectures-files/4027a980-3adf-4b12-8986-7735b3f9518c.pdf" target="_blank" rel="noopener" download="">تحميل</a>
-                    
-                </div>
-            </div>
-        </article>
-    </section>
+  <section class="grid" id="lecture-grid"><div class="empty">جارٍ تحميل المحاضرات…</div></section>
   <div class="section-head" id="books"><div><h2>الكتب</h2><div class="muted">كتب ومراجع مقترحة لمساعدتك في المقياس</div></div></div>
-  <section class="grid" id="book-grid"><article class="lecture"><div class="lecture-top"><span class="lecture-icon">📚</span><span class="tag">كتاب</span></div><div class="lecture-body"><h3>الاسئلة الاكثر شيوعا عن البرمجيات الحرة والمصادر المفتوحة</h3><p>مجتمع لينوكس العربي</p><div class="lecture-actions"><a href="https://gbcpjzzxebzlhscdsugz.supabase.co/storage/v1/object/public/lectures-files/1cb54d10-a7cb-47e6-a72b-7439810d7c94.pdf" target="_blank" rel="noopener">اطّلع على الكتاب</a><a class="secondary" href="https://gbcpjzzxebzlhscdsugz.supabase.co/storage/v1/object/public/lectures-files/1cb54d10-a7cb-47e6-a72b-7439810d7c94.pdf" target="_blank" rel="noopener" download="">تحميل</a></div></div></article><article class="lecture"><div class="lecture-top"><span class="lecture-icon">📚</span><span class="tag">كتاب</span></div><div class="lecture-body"><h3>دليل البرمجيات الحرة مفتوحة المصدر لنظام ويندوز</h3><p>الاصدار الثالث - أحمد م.ابو زيد</p><div class="lecture-actions"><a href="https://gbcpjzzxebzlhscdsugz.supabase.co/storage/v1/object/public/lectures-files/baddb91b-3ed9-4f1c-b5bf-4e0816fd6c03.pdf" target="_blank" rel="noopener">اطّلع على الكتاب</a><a class="secondary" href="https://gbcpjzzxebzlhscdsugz.supabase.co/storage/v1/object/public/lectures-files/baddb91b-3ed9-4f1c-b5bf-4e0816fd6c03.pdf" target="_blank" rel="noopener" download="">تحميل</a></div></div></article><article class="lecture"><div class="lecture-top"><span class="lecture-icon">📚</span><span class="tag">كتاب</span></div><div class="lecture-body"><h3>تعرف على البرمجيات الحرة</h3><p>سلسلة تعريفية حول البرمجيات الحرة</p><div class="lecture-actions"><a href="https://gbcpjzzxebzlhscdsugz.supabase.co/storage/v1/object/public/lectures-files/bc822191-a272-4c98-a7c8-3009ac8f7ac6.pdf" target="_blank" rel="noopener">اطّلع على الكتاب</a><a class="secondary" href="https://gbcpjzzxebzlhscdsugz.supabase.co/storage/v1/object/public/lectures-files/bc822191-a272-4c98-a7c8-3009ac8f7ac6.pdf" target="_blank" rel="noopener" download="">تحميل</a></div></div></article><article class="lecture"><div class="lecture-top"><span class="lecture-icon">📚</span><span class="tag">كتاب</span></div><div class="lecture-body"><h3>مجمع لينوكس العربي</h3><p>مجلة تعنى بشؤون المصادر الحرة</p><div class="lecture-actions"><a href="https://gbcpjzzxebzlhscdsugz.supabase.co/storage/v1/object/public/lectures-files/beff28ac-5eb6-43ac-9d8f-ce086e9b0f8f.pdf" target="_blank" rel="noopener">اطّلع على الكتاب</a><a class="secondary" href="https://gbcpjzzxebzlhscdsugz.supabase.co/storage/v1/object/public/lectures-files/beff28ac-5eb6-43ac-9d8f-ce086e9b0f8f.pdf" target="_blank" rel="noopener" download="">تحميل</a></div></div></article></section>
+  <section class="grid" id="book-grid"><div class="empty">جارٍ تحميل الكتب…</div></section>
   <div class="section-head" id="research"><div><h2>رزنامة البحوث</h2><div class="muted">مواعيد البحوث والأعمال المطلوبة</div></div></div>
-  <section class="panel" id="research-list"><div class="row"><div><strong>رزنامة تقديم البحوث</strong></div><div class="row-side"><span class="date-badge">6‏/10‏/2026</span><a href="https://gbcpjzzxebzlhscdsugz.supabase.co/storage/v1/object/public/lectures-files/ab5553f3-2a73-4f1b-8f89-f20f617b805a.pdf" target="_blank" rel="noopener">اطّلع على الملف</a><a class="secondary" href="https://gbcpjzzxebzlhscdsugz.supabase.co/storage/v1/object/public/lectures-files/ab5553f3-2a73-4f1b-8f89-f20f617b805a.pdf" target="_blank" rel="noopener" download="">تحميل</a></div></div><div class="row"><div><strong>البرمجيات الحرة في خدمة القٌرآن والحديث</strong><small>يقدم في هذه الحصة :
-البرمجيات الحرة في خدمة االقٌرآن والحديث</small></div><div class="row-side"><span class="date-badge">15‏/12‏/2026</span></div></div><div class="row"><div><strong>البرمجيات الحرة في خدمة القٌرآن والحديث</strong><small>يقدم في هذه الحصة :
- البرمجيات الحرة في خدمة القٌرآن والحديث</small></div><div class="row-side"><span class="date-badge">16‏/12‏/2026</span></div></div></section>
+  <section class="panel" id="research-list"><div class="empty">جارٍ تحميل الرزنامة…</div></section>
 </main>
 <footer id="about">© 2026 محاضراتي — فضاؤكم للتعلم والمعرفة</footer>
 </div>
-<script src="index_files/supabase-js@2_oYqh"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL='https://gbcpjzzxebzlhscdsugz.supabase.co';
 const SUPABASE_KEY='sb_publishable_9teiooHAYa213aw3tTnFJg_AnD1s59b';
@@ -604,104 +379,14 @@ async function loadAnnouncements() {
 // تحميل الإعلانات عند فتح الصفحة
 loadAnnouncements();
 
-// ===== صوت الإعلانات =====
-let audioCtx = null;
-let soundEnabled = false;
-try { soundEnabled = localStorage.getItem('announceSound') === 'on'; } catch (e) {}
-
-function getAudioCtx() {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return null;
-    if (!audioCtx) audioCtx = new AC();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    return audioCtx;
-}
-
-function playAnnouncementSound() {
-    const ctx = getAudioCtx();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    [[880, 0], [1175, 0.2]].forEach(([freq, delay]) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.0001, now + delay);
-        gain.gain.exponentialRampToValueAtTime(0.3, now + delay + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + delay + 0.4);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now + delay);
-        osc.stop(now + delay + 0.45);
-    });
-}
-
-function updateSoundButton() {
-    const btn = document.getElementById('sound-toggle');
-    if (!btn) return;
-    btn.classList.toggle('on', soundEnabled);
-    btn.textContent = soundEnabled ? '🔔 صوت الإعلانات مفعّل' : '🔕 تفعيل صوت الإعلانات';
-}
-
-document.getElementById('sound-toggle').addEventListener('click', () => {
-    soundEnabled = !soundEnabled;
-    try { localStorage.setItem('announceSound', soundEnabled ? 'on' : 'off'); } catch (e) {}
-    updateSoundButton();
-    if (soundEnabled) playAnnouncementSound(); // معاينة الصوت
-});
-// المتصفح يشترط تفاعل المستخدم قبل تشغيل الصوت
-document.addEventListener('pointerdown', () => { if (soundEnabled) getAudioCtx(); }, { once: true });
-updateSoundButton();
-
-// تحديث الإعلانات تلقائيًا + صوت عند إضافة إعلان جديد
+// تحديث الإعلانات تلقائيًا
 db.channel('announcements-live')
     .on('postgres_changes', {
         event: '*',
         schema: 'public',
         table: 'announcements'
-    }, (payload) => {
-        loadAnnouncements();
-        if (payload.eventType === 'INSERT' && soundEnabled) playAnnouncementSound();
-    })
+    }, () => loadAnnouncements())
     .subscribe();
-let deferredPrompt = null;
-const installBtn = document.getElementById('install-btn');
-const installHelp = document.getElementById('install-help');
-const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-
-if (isStandalone) installBtn.style.display = 'none';
-
-window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredPrompt = e;
-});
-window.addEventListener('appinstalled', () => { installBtn.style.display = 'none'; });
-
-installBtn.addEventListener('click', async () => {
-    if (deferredPrompt) {
-        deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
-        deferredPrompt = null;
-        return;
-    }
-    const ua = navigator.userAgent;
-    let msg;
-    if (/iPhone|iPad|iPod/.test(ua)) {
-        msg = 'اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».';
-    } else if (/Firefox/.test(ua) && /Android/.test(ua)) {
-        msg = 'من قائمة المتصفح ⋮ اختر «تثبيت».';
-    } else if (/Firefox/.test(ua)) {
-        msg = 'متصفح Firefox على الحاسوب لا يدعم التثبيت. افتح الموقع في Chrome أو Edge.';
-    } else {
-        msg = 'من قائمة المتصفح ⋮ اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';
-    }
-    installHelp.textContent = msg;
-    installHelp.style.display = 'block';
-});
-// تسجيل Service Worker (تطبيق ويب قابل للتثبيت)
-if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js').catch(console.error);
-}
 
 document.getElementById('search').addEventListener('input', renderLectures);
 loadLectures();
@@ -722,9 +407,9 @@ async function loadResearch(){
 loadBooks();loadResearch();
 </script>
 
-
-
-
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
 <meta charset="UTF-8">
 <title>الوقت المتبقي للامتحان</title>
 <style>
@@ -732,9 +417,10 @@ loadBooks();loadResearch();
   #countdown-display { font-size: 2rem; font-weight: bold; color: #1a5276; }
   .countdown-expired { color: #c0392b; }
 </style>
-
-
-  <div id="countdown-display" class="countdown-expired">...</div>
+</head>
+<body>
+  <h2>الوقت المتبقي حتى امتحان الثلاثاء 01 ديسمبر 2026</h2>
+  <div id="countdown-display">...</div>
 
 <script>
 (function() {
@@ -749,6 +435,7 @@ loadBooks();loadResearch();
         const distance = targetDate - now;
 
         if (distance < 0) {
+            display.textContent = '⛔ انتهى الوقت!';
             display.classList.add('countdown-expired');
             return;
         }
@@ -765,6 +452,5 @@ loadBooks();loadResearch();
     setInterval(updateCountdown, 1000);
 })();
 </script>
-
-
-</body></html>
+</body>
+</html>
