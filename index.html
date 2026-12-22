@@ -367,58 +367,27 @@ body,button,input,textarea,select,
     <h1>محاضرات في مقياس<br>البرمجيات الحرة والبرمجيات مفتوحة المصدر</h1>
     <p>مرحباً بكم في فضاء المقياس. تجدون هنا المحاضرات مرتبة في مكان واحد، مع إمكانية الاطلاع عليها وتحميلها.</p>
     <button class="primary-btn" onclick="document.getElementById('lectures').scrollIntoView({behavior:'smooth'})">استكشف المحاضرات ←</button>
-    <div class="stats">
-      <div class="stat"><strong id="stat-count">00</strong><span>محاضرات متاحة</span></div>
-      <div class="stat"><strong>24/7</strong><span>اطلاع في أي وقت</span></div>
-      <div class="stat"><strong>PDF</strong><span>ملفات قابلة للتحميل</span></div>
-    </div>
+    <div class="stats"><div class="stat"><strong id="stat-count">00</strong><span>محاضرات متاحة</span></div><div class="stat"><strong>24/7</strong><span>اطلاع في أي وقت</span></div><div class="stat"><strong>PDF</strong><span>ملفات قابلة للتحميل</span></div></div>
   </div>
 </section>
-
 <main>
   <section class="panel" id="lectures">
-    <div class="section-head" style="margin-top:0">
-      <div>
-        <h2>محاضرات المقياس</h2>
-        <div class="muted">جميع المحاضرات تخص مقياس البرمجيات الحرة والبرمجيات مفتوحة المصدر</div>
-      </div>
-      <span class="muted" id="result-count">جارٍ التحميل…</span>
-    </div>
+    <div class="section-head" style="margin-top:0"><div><h2>محاضرات المقياس</h2><div class="muted">جميع المحاضرات تخص مقياس البرمجيات الحرة والبرمجيات مفتوحة المصدر</div></div><span class="muted" id="result-count">جارٍ التحميل…</span></div>
     <div class="search-row"><input id="search" type="search" placeholder="ابحث عن محاضرة أو كلمة مفتاحية…"></div>
     <div class="filters"><span class="chip">مرتبة رقمياً من الأولى إلى الأخيرة</span></div>
   </section>
-
-  <div class="section-head">
-    <div>
-      <h2>المحاضرات</h2>
-      <div class="muted">محتوى دراسي منظم لمساعدتك على المراجعة</div>
-    </div>
-  </div>
+  <div class="section-head"><div><h2>المحاضرات</h2><div class="muted">محتوى دراسي منظم لمساعدتك على المراجعة</div></div></div>
   <section class="grid" id="lecture-grid"><div class="empty">جارٍ تحميل المحاضرات…</div></section>
-
-  <div class="section-head" id="books">
-    <div>
-      <h2>الكتب</h2>
-      <div class="muted">كتب ومراجع مقترحة لمساعدتك في المقياس</div>
-    </div>
-  </div>
+  <div class="section-head" id="books"><div><h2>الكتب</h2><div class="muted">كتب ومراجع مقترحة لمساعدتك في المقياس</div></div></div>
   <section class="grid" id="book-grid"><div class="empty">جارٍ تحميل الكتب…</div></section>
-
-  <div class="section-head" id="research">
-    <div>
-      <h2>رزنامة البحوث</h2>
-      <div class="muted">مواعيد البحوث والأعمال المطلوبة</div>
-    </div>
-  </div>
+  <div class="section-head" id="research"><div><h2>رزنامة البحوث</h2><div class="muted">مواعيد البحوث والأعمال المطلوبة</div></div></div>
   <section class="panel" id="research-list"><div class="empty">جارٍ تحميل الرزنامة…</div></section>
 </main>
-
 <footer id="about">© 2026 محاضراتي — فضاؤكم للتعلم والمعرفة</footer>
 </div>
-
-<script src="https://jsdelivr.net"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL='https://supabase.co';
+const SUPABASE_URL='https://gbcpjzzxebzlhscdsugz.supabase.co';
 const SUPABASE_KEY='sb_publishable_9teiooHAYa213aw3tTnFJg_AnD1s59b';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let lectures=[];
@@ -491,6 +460,7 @@ async function loadLectures() {
     renderLectures();
 }
 
+// تحميل إعلانات الأستاذ
 async function loadAnnouncements() {
     const list = document.getElementById('announcements-list');
     if (!list) return;
@@ -520,8 +490,10 @@ async function loadAnnouncements() {
     `).join('');
 }
 
+// تحميل الإعلانات عند فتح الصفحة
 loadAnnouncements();
 
+// تحديث الإعلانات تلقائيًا
 db.channel('announcements-live')
     .on('postgres_changes', {
         event: '*',
@@ -532,15 +504,13 @@ db.channel('announcements-live')
 
 document.getElementById('search').addEventListener('input', renderLectures);
 loadLectures();
-
 async function loadBooks(){
  const grid=document.getElementById('book-grid');
  const {data,error}=await db.from('books').select('*').order('created_at',{ascending:true});
  if(error){grid.innerHTML='<div class="empty">تعذر تحميل الكتب حالياً.</div>';console.error(error);return;}
  if(!data.length){grid.innerHTML='<div class="empty">لا توجد كتب منشورة حالياً.</div>';return;}
- grid.innerHTML=data.map(x=>`<article class="lecture"><div class="lecture-top"><span class="lecture-icon">📚</span><span class="tag">كتاب</span></div><div class="lecture-body"><h3>${esc(x.title)}</h3><p>${esc(x.description||'كتاب مرجعي متاح للاطلاع.')}</p><div class="lecture-actions">${x.file_url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">اطّلع على الكتاب</a><a class="secondary" href="${esc(x.file_url)}" target="_blank" rel="noopener" download>تحميل</a>`:'<span class="muted">الملف غير متوفر</span>'}</div></div></article>`).join('');
+ grid.innerHTML=data.map(x=>`<article class="lecture"><div class="lecture-top"><span class="lecture-icon">📚</span><span class="tag">كتاب</span></div><div class="lecture-body"><h3>${esc(x.title)}</h3><p>${esc(x.description||'كتاب مرجعي متاح للاطلاع.')}</p><div class="lecture-actions">${x.file_url?`<a href="${esc(x.file_url)}" target="_blank" rel="noopener">اطّلع على الكتاب</a><a class="secondary" href="${esc(x.file_url)}" target="_blank" rel="noopener" download>تحميل</a>`:'<span class="muted">الملف غير متوفر</span>'}</div></div></article>`).join('');
 }
-
 async function loadResearch(){
  const box=document.getElementById('research-list');
  const {data,error}=await db.from('research_schedule').select('*').order('due_date',{ascending:true});
@@ -548,8 +518,7 @@ async function loadResearch(){
  if(!data.length){box.innerHTML='<div class="empty">لا توجد مواعيد بحوث حالياً.</div>';return;}
  box.innerHTML=data.map(x=>`<div class="row"><div><strong>${esc(x.title)}</strong>${x.description?`<small>${esc(x.description)}</small>`:''}</div><div class="row-side"><span class="date-badge">${x.due_date?esc(new Date(x.due_date+'T00:00:00').toLocaleDateString('ar-DZ')):'—'}</span>${x.file_url?`<a href="${esc(x.file_url)}" target="_blank" rel="noopener">اطّلع على الملف</a><a class="secondary" href="${esc(x.file_url)}" target="_blank" rel="noopener" download>تحميل</a>`:''}</div></div>`).join('');
 }
-loadBooks();
-loadResearch();
+loadBooks();loadResearch();
 </script>
-</body>
 </html>
+
