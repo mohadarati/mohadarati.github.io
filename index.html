@@ -321,7 +321,7 @@ body,button,input,textarea,select,
 <body>
 <div class="app">
 
-<!-- رأس الصفحة مطابق للصورة الجديدة -->
+<!-- رأس الصفحة مطابق للصورة -->
 <div class="header-section">
   <div class="header-container">
     <!-- الصف الأول: الشعار ومستطيل الإعلانات بجانبه -->
@@ -337,7 +337,7 @@ body,button,input,textarea,select,
 
       <div class="announcements-box" id="announcements">
         <h2><span>📢</span><span>إعلانات الأستاذ</span></h2>
-        <div id="announcements-list">لا توجد إعلانات حاليًا.</div>
+        <div id="announcements-list">جاري تحميل الإعلانات...</div>
       </div>
     </div>
 
@@ -358,8 +358,8 @@ body,button,input,textarea,select,
 <section class="hero" id="home">
   <div id="install-help" style="display:none;text-align:center;font-size:13px;color:#7183a2;margin-top:6px"></div>
   <p>
-    <a href="https://github.io" download="">📱 تحميل تطبيق أندرويد</a><br>
-    <a href="https://github.io" download="">💻 تحميل برنامج ويندوز</a><br>
+    <a href="https://github.io" download="">📱 تحميل المنصة على شكل تطبيق اندرويد</a><br>
+    <a href="https://github.io" download="">💻 تحميل المتصة على شكل تطبيق وبندوز</a><br>
     🍏 للآيفون: افتح الموقع في Safari ثم مشاركة ← إضافة إلى الشاشة الرئيسية
   </p>  
   <div class="hero-inner">
@@ -538,7 +538,7 @@ async function loadBooks(){
  const {data,error}=await db.from('books').select('*').order('created_at',{ascending:true});
  if(error){grid.innerHTML='<div class="empty">تعذر تحميل الكتب حالياً.</div>';console.error(error);return;}
  if(!data.length){grid.innerHTML='<div class="empty">لا توجد كتب منشورة حالياً.</div>';return;}
- grid.innerHTML=data.map(x=>`<article class="lecture"><div class="lecture-top"><span class="lecture-icon">📚</span><span class="tag">كتاب</span></div><div class="lecture-body"><h3>${esc(x.title)}</h3><p>${esc(x.description||'كتاب مرجعي متاح للاطلاع.')}</p><div class="lecture-actions">${x.file_url?`<a href="${esc(x.file_url)}" target="_blank" rel="noopener">اطّلع على الكتاب</a><a class="secondary" href="${esc(x.file_url)}" target="_blank" rel="noopener" download>تحميل</a>`:'<span class="muted">الملف غير متوفر</span>'}</div></div></article>`).join('');
+ grid.innerHTML=data.map(x=>`<article class="lecture"><div class="lecture-top"><span class="lecture-icon">📚</span><span class="tag">كتاب</span></div><div class="lecture-body"><h3>${esc(x.title)}</h3><p>${esc(x.description||'كتاب مرجعي متاح للاطلاع.')}</p><div class="lecture-actions">${x.file_url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">اطّلع على الكتاب</a><a class="secondary" href="${esc(x.file_url)}" target="_blank" rel="noopener" download>تحميل</a>`:'<span class="muted">الملف غير متوفر</span>'}</div></div></article>`).join('');
 }
 
 async function loadResearch(){
